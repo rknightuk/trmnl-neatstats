@@ -1,27 +1,31 @@
+{% if trmnl.plugin_settings.custom_fields_values.show_chart == 'true' %}
+<div class="layout layout--col gap--medium">
+{% else %}
 <div class="layout layout--col gap--space-between">
+{% endif %}
   <div class="grid grid grid--cols-2">
     <div class="item">
       <div class="meta"></div>
       <div class="content">
-        <span class="value value--tnums">{{ IDX_2.total_countries }}</span>
-        <span class="label">Countries</span>
+        <span class="value value--tnums lg:value--xlarge" data-value-fit="true">{{ IDX_2.total_countries }}</span>
+        <span class="label lg:label--large">Countries</span>
       </div>
     </div>
     <div class="item">
       <div class="meta"></div>
       <div class="content">
-        <span class="value value--tnums">{{ IDX_0.total_views }}</span>
-        <span class="label">Views</span>
+        <span class="value value--tnums lg:value--xlarge" data-value-fit="true">{{ IDX_0.total_views }}</span>
+        <span class="label lg:label--large">Views</span>
       </div>
     </div>
   </div>
 
  {% if trmnl.plugin_settings.custom_fields_values.show_chart == 'true' %}
-      <div id="chart-123" style="width: 100%"></div>
+      <div id="chart-123" class="w--full" style="flex: 1 1 0; min-height: 0;"></div>
 
       {% render "chart_script", data: IDX_0 %}
       {% else %}
-      <table class="table table--condensed">
+      <table class="table table--condensed lg:hidden">
         <thead>
           <tr>
             <th><span class="label label--small">Page</span></th>
@@ -30,6 +34,23 @@
         </thead>
         <tbody>
           {% for page in IDX_1.data limit:5 %}
+          <tr>
+            <td><span class="label">{{ page[0] | slice: 0, 32 }}</span></td>
+            <td><span class="label" data-value-format="true">{{ page[1] }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% comment %} TRMNL X has room for the full top 10 {% endcomment %}
+      <table class="table table--base hidden lg:table">
+        <thead>
+          <tr>
+            <th><span class="label label--small">Page</span></th>
+            <th><span class="label label--small">Views</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for page in IDX_1.data limit:10 %}
           <tr>
             <td><span class="label">{{ page[0] | slice: 0, 32 }}</span></td>
             <td><span class="label" data-value-format="true">{{ page[1] }}</span></td>

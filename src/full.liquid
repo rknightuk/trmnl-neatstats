@@ -1,39 +1,39 @@
-<div class="layout">
-  <div class="columns">
-    <div class="column">
-      <span class="label">Views and Countries</span>
+<div class="layout layout--col">
+  <div class="grid grid--cols-2 stretch-y">
+    <div class="col col--start gap">
+      <span class="label lg:label--large">Views and Countries</span>
       <div class="grid grid--cols-2" style="margin-bottom: 20px;">
         <div class="item">
           <div class="meta"></div>
           <div class="content">
-            <span class="value value--tnums">{{ IDX_0.total_views }}</span>
-            <span class="label">Views</span>
+            <span class="value value--tnums lg:value--xlarge" data-value-fit="true">{{ IDX_0.total_views }}</span>
+            <span class="label lg:label--large">Views</span>
           </div>
         </div>
         <div class="item">
           <div class="meta"></div>
           <div class="content">
-            <span class="value value--tnums">{{ IDX_2.total_countries }}</span>
-            <span class="label">Countries</span>
+            <span class="value value--tnums lg:value--xlarge" data-value-fit="true">{{ IDX_2.total_countries }}</span>
+            <span class="label lg:label--large">Countries</span>
           </div>
         </div>
       </div>
-      <div id="chart-123" style="width: 100%"></div>
+      <div id="chart-123" class="w--full" style="flex: 1 1 0; min-height: 0;"></div>
     </div>
-    <div class="column">
-      <span class="label">Top Pages</span>
-      <table class="table table--condensed">
+    <div class="col col--start gap">
+      <span class="label lg:label--large">Top Pages</span>
+      <table class="table table--condensed lg:table--large{% if IDX_1.data.size >= 10 %} lg:grow{% endif %}">
         <thead>
           <tr>
-            <th><span class="label label--small">Page</span></th>
-            <th><span class="label label--small">Views</span></th>
+            <th><span class="label label--small lg:label--base">Page</span></th>
+            <th><span class="label label--small lg:label--base">Views</span></th>
           </tr>
         </thead>
         <tbody>
           {% for page in IDX_1.data limit:10 %}
           <tr>
-            <td><span class="label">{{ page[0] | slice: 0, 32 }}</span></td>
-            <td><span class="label" data-value-format="true">{{ page[1] }}</span></td>
+            <td><span class="label lg:label--large">{{ page[0] | slice: 0, 32 }}</span></td>
+            <td><span class="label lg:label--large" data-value-format="true">{{ page[1] }}</span></td>
           </tr>
           {% endfor %}
         </tbody>

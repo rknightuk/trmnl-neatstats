@@ -47,7 +47,10 @@
         curve: true,
         library: {
           chart: {
-            height: 260,
+            // null = fill the container, which the view sizes to whatever
+            // space is left. Highcharts reflows if the container resizes.
+            height: null,
+            spacingTop: 16,
             backgroundColor: "#ffffff"
           },
           plotOptions: {
