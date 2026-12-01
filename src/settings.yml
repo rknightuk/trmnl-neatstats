@@ -1,44 +1,45 @@
 ---
 strategy: polling
-no_screen_padding: 'no'
-dark_mode: 'no'
-static_data: ''
+no_screen_padding: "no"
+dark_mode: "no"
+static_data: ""
 polling_verb: get
 polling_url: "https://neatstats.net/api/v1/sites/{{ site_domain | strip }}/views?range={{ lookback_period }}\r\nhttps://neatstats.net/api/v1/sites/{{ site_domain | strip }}/pages?range={{ lookback_period }}&limit=10\r\nhttps://neatstats.net/api/v1/sites/{{ site_domain | strip }}/countries?range={{ lookback_period }}"
 polling_headers: authorization=Bearer {{ api_key }}
 id: 556414
 custom_fields:
-- keyname: _doesnt_matter
-  name: About This Plugin
-  field_type: author_bio
-  description: NeatStats plugin
-  github_url: https://github.com/rknightuk/trmnl-neatstats
-  learn_more_url: https://rknight.me
-- keyname: api_key
-  field_type: string
-  name: API Key
-  description: Generate one on your <a href="https://neatstats.net/account" target="_blank" class="underline">account page</a>
-- keyname: site_domain
-  field_type: string
-  name: Site Domain
-  description: The domain of your site as it appears in NeatStats, e.g. example.com
-- keyname: lookback_period
-  field_type: select
-  options:
-  - 24 hours: 24h
-  - 7 days: 7d
-  - 30 days: 30d
-  - 6 months: 6m
-  - 1 year: 1y
-  default: 7d
-  name: Lookback Period
-- keyname: show_chart
-  field_type: select
-  options:
-  - Show top pages: false
-  - Show chart: true
-  default: false
-  name: Show top pages or views chart
-  description: Only affects half-size screens
+  - keyname: _doesnt_matter
+    name: About This Plugin
+    field_type: author_bio
+    description: NeatStats plugin
+    github_url: https://github.com/rknightuk/trmnl-neatstats
+    learn_more_url: https://rknight.me
+    category: analytics
+  - keyname: api_key
+    field_type: string
+    name: API Key
+    description: Generate one on your <a href="https://neatstats.net/account" target="_blank" class="underline">account page</a>
+  - keyname: site_domain
+    field_type: string
+    name: Site Domain
+    description: The domain of your site as it appears in NeatStats, e.g. example.com
+  - keyname: lookback_period
+    field_type: select
+    options:
+      - 24 hours: 24h
+      - 7 days: 7d
+      - 30 days: 30d
+      - 6 months: 6m
+      - 1 year: 1y
+    default: 7d
+    name: Lookback Period
+  - keyname: show_chart
+    field_type: select
+    options:
+      - Show top pages: false
+      - Show chart: true
+    default: false
+    name: Show top pages or views chart
+    description: Only affects half-size screens
 name: NeatStats
 refresh_interval: 60
