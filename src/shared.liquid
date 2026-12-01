@@ -1,0 +1,98 @@
+{% template title_bar %}
+<div class="title_bar">
+  <img class="image" src="https://cdn.rknight.me/trmnl/neatstats.svg">
+  <span class="title">{{ trmnl.plugin_settings.instance_name }}</span>
+</div>
+{% endtemplate %}
+
+{% template chart_script %}
+<!-- import Highcharts + Chartkick libraries -->
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartkick@5.0.1/dist/chartkick.min.js"></script>
+
+<script type="text/javascript">
+  // NeatStats buckets views automatically (15 min for 24h, hourly for 7d,
+  // 6 hourly for 30d, daily for 6m, weekly for 1y). Regroup them so the
+  // chart stays readable: hourly for 24h, at least daily for everything else.
+  var rawViews = [
+    {% for item in data.data %}
+    [{{ item.ts }}, {{ item.views }}]{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ];
+  var bucketSeconds = {{ data.bucket_seconds | default: 3600 }};
+  var groupSeconds = Math.max(bucketSeconds, {% if data.range == '24h' %}3600{% else %}86400{% endif %});
+
+  var grouped = {};
+  rawViews.forEach(function(point) {
+    var key = Math.floor(point[0] / groupSeconds) * groupSeconds;
+    grouped[key] = (grouped[key] || 0) + point[1];
+  });
+
+  var pageviews = Object.keys(grouped)
+    .map(Number)
+    .sort(function(a, b) { return a - b; })
+    .map(function(key) { return [new Date(key * 1000), grouped[key]]; });
+
+  // recommended configs to achieve the TRMNL Framework aesthetic
+  var createChart = function() {
+    new Chartkick["LineChart"](
+      "chart-123",
+      pageviews,
+      {
+        adapter: "highcharts", // chartjs, google, etc available
+        prefix: "",
+        thousands: ",",
+        points: false,
+        colors: ["black"],
+        curve: true,
+        library: {
+          chart: {
+            height: 260,
+            backgroundColor: "#ffffff"
+          },
+          plotOptions: {
+            series: {
+              animation: false,
+              lineWidth: 4
+            }
+          },
+          yAxis: {
+            labels: {
+              style: {
+                fontSize: "16px",
+                color:"#000000"
+              }
+            },
+            gridLineDashStyle: "shortdot",
+            gridLineWidth: 1,
+            gridLineColor: "#000000",
+            tickAmount: 5
+          },
+          xAxis: {
+            type: "datetime",
+            labels: {
+              style: {
+                fontSize: "16px",
+                color: "#000000"
+              }
+            },
+            lineWidth: 0,
+            gridLineDashStyle: "dot",
+            tickWidth: 1,
+            tickLength: 0,
+            gridLineWidth: 1,
+            gridLineColor: "#000000",
+            tickPixelInterval: 120
+          }
+        }
+      });
+  };
+
+  // ensure your chart loads before plugin render is generated
+  if ("Chartkick" in window) {
+    createChart();
+  } else {
+    window.addEventListener("chartkick:load", createChart, true);
+  }
+</script>
+{% endtemplate %}

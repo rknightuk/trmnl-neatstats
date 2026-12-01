@@ -1,0 +1,43 @@
+<div class="layout layout--col gap--space-between">
+  <div class="grid grid grid--cols-2">
+    <div class="item">
+      <div class="meta"></div>
+      <div class="content">
+        <span class="value value--tnums">{{ IDX_2.total_countries }}</span>
+        <span class="label">Countries</span>
+      </div>
+    </div>
+    <div class="item">
+      <div class="meta"></div>
+      <div class="content">
+        <span class="value value--tnums">{{ IDX_0.total_views }}</span>
+        <span class="label">Views</span>
+      </div>
+    </div>
+  </div>
+
+ {% if trmnl.plugin_settings.custom_fields_values.show_chart == 'true' %}
+      <div id="chart-123" style="width: 100%"></div>
+
+      {% render "chart_script", data: IDX_0 %}
+      {% else %}
+      <table class="table table--condensed">
+        <thead>
+          <tr>
+            <th><span class="label label--small">Page</span></th>
+            <th><span class="label label--small">Views</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for page in IDX_1.data limit:5 %}
+          <tr>
+            <td><span class="label">{{ page[0] | slice: 0, 32 }}</span></td>
+            <td><span class="label" data-value-format="true">{{ page[1] }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+</div>
+
+{% render "title_bar", trmnl: trmnl %}
